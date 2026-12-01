@@ -5,6 +5,9 @@
 @endsection
 
 @section('content')
+<form action="{{ route('counties.create') }}">
+    <button type="submit">Új megye létrehozása</button>
+</form>
 <table>
     <tr>
         <th>#</th>

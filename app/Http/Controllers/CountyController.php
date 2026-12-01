@@ -32,9 +32,7 @@ class CountyController extends Controller
     
         $counties = $this->getCounties($response);
     
-        return view('counties.index', [
-            'counties' => $counties,
-        ]);
+        return view('counties.index', compact('counties'));
     }
 
     public function show($id){
@@ -52,18 +50,21 @@ class CountyController extends Controller
         return view('counties.show', compact('county'));
     }
 
-    public function edit($id){
-        $response = Http::api()->get("/counties/$id");
-        
-        if ($response->failed()) {
-            return redirect()
-                ->route('counties.index')
-                ->with('error', 'A megye nem található.');
+    public function create(){
+        return view('counties.create');
+    }
+
+    public function store(Request $request){
+        $response = Http::api()->post("/counties", $request->all());
+
+        if ($response->failed()){
+            return back()->with('error', 'Nem sikerült létrehozni a megyét.');
         }
 
-        $county = $this->getCounty($response);
-        
-        return view('counties.edit', compact('county'))
+        return redirect()
+            ->route('counties.index')
+            ->with('success', 'Megye sikeresen létrehozva.');
     }
+
 
 }
