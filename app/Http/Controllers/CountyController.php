@@ -35,7 +35,7 @@ class CountyController extends Controller
         return view('counties.index', compact('counties'));
     }
 
-    public function show($id){
+    public function show(int $id){
         $response = Http::api()->get("/counties/$id");
 
         if ($response->failed()) {
@@ -55,8 +55,12 @@ class CountyController extends Controller
     }
 
     public function store(Request $request){
-        $response = Http::api()->post("/counties", $request->all());
+        $response = Http::api()->withToken(session('api_token'))->post("/counties", $request->all());
 
+        if ($response->unauthorized()) {
+            return back()->with('error', 'Nincs bejelentkezve, vagy lejárt a token.');
+        }
+        
         if ($response->failed()){
             return back()->with('error', 'Nem sikerült létrehozni a megyét.');
         }

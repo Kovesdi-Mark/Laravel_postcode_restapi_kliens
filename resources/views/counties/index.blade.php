@@ -5,9 +5,12 @@
 @endsection
 
 @section('content')
-<form action="{{ route('counties.create') }}">
-    <button type="submit">Új megye létrehozása</button>
-</form>
+@if (session('success'))
+<div class="alert alert-success">
+    {{ session('success') }}
+</div>
+@endif
+<a href="{{ route('counties.create') }}">Új megye létrehozása</a>
 <table>
     <tr>
         <th>#</th>
@@ -18,7 +21,7 @@
     <tr>
         <td>{{ $county->id }}</td>
         <td>{{ $county->name }}</td>
-        <td><a href="{{ $county->badge_url}}"><img src="{{ $county->badge_url}}" alt="{{ $county->name }}" width="20px"></img></a></td>
+        <td><a href="{{ $county->badge_url}}"><img src="{{ $county->badge_url}}"  width="20px"></img></a></td>
         <td><a href="{{ route('counties.show',  $county->id) }}">Megjelenítés</a></td>
     </tr>
     @endforeach
